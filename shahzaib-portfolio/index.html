@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shahzaib — WordPress Website Designer &amp; Shopify Store Builder</title>
+  <meta name="description" content="Portfolio of Shahzaib — WordPress Website Designer & Shopify Store Builder with 3+ years of experience crafting modern, responsive websites and e-commerce storefronts." />
+  <meta name="theme-color" content="#050507" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css?v=5" />
+</head>
+<body>
+
+  <!-- Preloader Curtain -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-brand">SHAHZAIB · PORTFOLIO</div>
+      <div class="preloader-title">Curating Digital Presence</div>
+      <div class="preloader-bar"><span id="preloaderBar"></span></div>
+      <div class="preloader-meta">
+        <span>WORDPRESS &amp; SHOPIFY DESIGN</span>
+        <span id="preloaderPct">00%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fixed 3D WebGL Stage & Subtle Electric-Blue Ambient Lighting -->
+  <canvas id="stage3d" aria-hidden="true"></canvas>
+  <div class="ambient-lighting" aria-hidden="true">
+    <span class="blue-glow blue-glow--top"></span>
+    <span class="blue-glow blue-glow--mid"></span>
+    <span class="blue-glow blue-glow--bottom"></span>
+    <div class="css-halo-fallback" aria-hidden="true"></div>
+  </div>
+
+  <!-- Persistent 5-Column Architectural Grid Lines (Louvre Reference) -->
+  <div class="grid-lines" aria-hidden="true">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <!-- Subtle Analog Grain Overlay -->
+  <div class="grain-layer" aria-hidden="true"></div>
+
+  <!-- Custom Liquid Water Ripple Cursor Overlay -->
+  <canvas id="rippleCanvas" aria-hidden="true"></canvas>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+  <!-- Toast Notification -->
+  <div class="toast-notice" id="toastNotice" role="status" aria-live="polite">
+    <span class="toast-dot"></span>
+    <span>Email copied: shahzaib.work2010@gmail.com</span>
+  </div>
+
+  <!-- Fixed Top Navigation Bar -->
+  <header class="site-header" id="headerNav">
+    <div class="header-inner">
+      <a href="#hero" class="brand-wordmark" data-magnetic>
+        <span>SHAHZAIB</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#hero" class="nav-link is-active" data-section="hero">Home</a>
+        <a href="#about" class="nav-link" data-section="about">About</a>
+        <a href="#services" class="nav-link" data-section="services">Services</a>
+        <a href="#skills" class="nav-link" data-section="skills">Skills</a>
+        <a href="#experience" class="nav-link" data-section="experience">Experience</a>
+        <a href="#projects" class="nav-link" data-section="projects">Projects</a>
+        <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+      </nav>
+
+      <button type="button" class="grid-menu-btn" id="menuToggle" aria-label="Toggle navigation drawer" aria-expanded="false" aria-controls="indexDrawer" data-magnetic>
+        <span class="nine-dots" aria-hidden="true">
+          <i></i><i></i><i></i>
+          <i></i><i></i><i></i>
+          <i></i><i></i><i></i>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 9-Dot Fullscreen Architectural Index Drawer -->
+  <div class="index-drawer" id="indexDrawer" aria-hidden="true">
+    <div class="drawer-inner">
+      <div class="drawer-header">
+        <span class="mono-label">DIRECTORY · 01 — 07</span>
+        <button type="button" class="drawer-close" id="menuClose" aria-label="Close navigation drawer">CLOSE ×</button>
+      </div>
+      <ul class="drawer-links">
+        <li><a href="#hero" class="drawer-link"><span>01</span><em>Hero / Introduction</em></a></li>
+        <li><a href="#about" class="drawer-link"><span>02</span><em>About Me / Personal Profile</em></a></li>
+        <li><a href="#services" class="drawer-link"><span>03</span><em>Services</em></a></li>
+        <li><a href="#skills" class="drawer-link"><span>04</span><em>Skills &amp; Tools</em></a></li>
+        <li><a href="#experience" class="drawer-link"><span>05</span><em>Experience</em></a></li>
+        <li><a href="#projects" class="drawer-link"><span>06</span><em>Selected Projects</em></a></li>
+        <li><a href="#contact" class="drawer-link"><span>07</span><em>Contact</em></a></li>
+      </ul>
+      <div class="drawer-footer">
+        <a href="mailto:shahzaib.work2010@gmail.com">shahzaib.work2010@gmail.com</a>
+        <a href="https://wa.me/923708102436" target="_blank" rel="noopener noreferrer">WhatsApp: 03708102436 ↗</a>
+        <a href="https://www.instagram.com/weirdoo_shahzaib/" target="_blank" rel="noopener noreferrer">@weirdoo_shahzaib</a>
+        <a href="https://www.linkedin.com/in/muhammad-shahzaib-13194a428/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Left Vertical Chapter Indicator Rail (Louvre Reference) -->
+  <aside class="chapter-rail" id="chapterRail" aria-label="Section Progress">
+    <button type="button" class="rail-dot is-active" data-target="#hero" data-label="01 HERO" aria-label="Jump to Hero"></button>
+    <button type="button" class="rail-dot" data-target="#about" data-label="02 ABOUT" aria-label="Jump to About Me"></button>
+    <button type="button" class="rail-dot" data-target="#services" data-label="03 SERVICES" aria-label="Jump to Services"></button>
+    <button type="button" class="rail-dot" data-target="#skills" data-label="04 SKILLS" aria-label="Jump to Skills"></button>
+    <button type="button" class="rail-dot" data-target="#experience" data-label="05 EXPERIENCE" aria-label="Jump to Experience"></button>
+    <button type="button" class="rail-dot" data-target="#projects" data-label="06 PROJECTS" aria-label="Jump to Selected Projects"></button>
+    <button type="button" class="rail-dot" data-target="#contact" data-label="07 CONTACT" aria-label="Jump to Contact"></button>
+  </aside>
+
+  <main>
+
+    <!-- =======================================================================
+         1. HERO / INTRODUCTION (Reference Pics 1 & 3 + 3D Depth Sandwich)
+         ======================================================================= -->
+    <section id="hero" class="section-hero" data-chapter="0">
+      <!-- Subtle SVG Orbital Arcs & 4-Point Star from Portrait Reference -->
+      <svg class="hero-orbits" viewBox="0 0 1200 820" fill="none" aria-hidden="true">
+        <circle cx="600" cy="400" r="300" stroke="rgba(255,255,255,0.12)" stroke-width="1" />
+        <circle cx="520" cy="430" r="215" stroke="rgba(37,99,235,0.22)" stroke-width="1" />
+        <path d="M1040 110 L1043 136 L1068 139 L1043 142 L1040 168 L1037 142 L1012 139 L1037 136 Z" fill="rgba(255,255,255,0.85)" class="hero-star" />
+      </svg>
+
+      <div class="hero-frame">
+        <!-- Top Corner Anchors (Pic 3 Composition, Inset Cleanly Below Navbar) -->
+        <div class="hero-top-row">
+          <div class="hero-role">
+            <span class="mono-dot"></span>
+            <span>WordPress Website Designer &amp; Shopify Store Builder</span>
+          </div>
+          <a href="#about" class="hero-arrow-cue" aria-label="Scroll to About Me" data-magnetic>
+            <svg width="46" height="16" viewBox="0 0 46 16" fill="none" stroke="currentColor" stroke-width="1.25">
+              <line x1="0" y1="8" x2="44" y2="8"></line>
+              <polyline points="37 2 44 8 37 14"></polyline>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Centerpiece 3-Layer Depth Sandwich -->
+        <div class="hero-stage" data-tilt data-tilt-max="6">
+          <div class="hero-word hero-word--back" aria-hidden="true">PORTFOLIO</div>
+
+          <div class="hero-portrait-wrap">
+            <img src="assets/shahzaib-banner-cutout.png?v=1" alt="Portrait of Shahzaib wearing headphones, WordPress Website Designer and Shopify Store Builder" class="hero-cutout" />
+          </div>
+
+          <h1 class="hero-word hero-word--front" aria-label="Shahzaib Portfolio">PORTFOLIO</h1>
+        </div>
+
+        <!-- Bottom Corner Anchors + Minimalist Intro Strip -->
+        <div class="hero-bottom-row">
+          <div class="hero-identity">
+            <span class="hero-name">Shahzaib</span>
+            <span class="hero-loc">Pakistan · 3+ Years Experience</span>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn-primary" data-magnetic>
+              <span>Selected Projects</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a href="#about" class="btn-outline" data-magnetic>
+              <span>About Me</span>
+            </a>
+          </div>
+
+          <a href="mailto:shahzaib.work2010@gmail.com" class="hero-contact-link">
+            shahzaib.work2010@gmail.com
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         2. ABOUT ME / PERSONAL PROFILE ("Meet the Designer Behind the Work.")
+         ======================================================================= -->
+    <section id="about" class="section-block section-about" data-chapter="1">
+      <div class="container">
+        <div class="section-header gs-reveal">
+          <span class="eyebrow">02 / PERSONAL PROFILE</span>
+          <h2 class="section-title reveal-text">Meet the Designer<br>Behind the Work.</h2>
+        </div>
+
+        <div class="about-grid">
+          <!-- Left Column: Black-and-White Portrait -->
+          <div class="about-portrait-col gs-reveal">
+            <div class="portrait-frame" data-tilt data-tilt-max="5">
+              <div class="portrait-halo" aria-hidden="true"></div>
+              <img src="assets/shahzaib-portrait.jpg" alt="Shahzaib — WordPress Website Designer & Shopify Store Builder" class="portrait-img" loading="lazy" />
+              <div class="portrait-caption">
+                <span>SHAHZAIB · AGE 16</span>
+                <span>PAKISTAN</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Personal Info, Contact & Minimalist Summary -->
+          <div class="about-info-col gs-reveal">
+            <p class="about-intro">
+              "I'm Shahzaib, a passionate WordPress Website Designer and Shopify Store Builder with over 3 years of experience. I specialize in creating modern, responsive and visually appealing websites that help businesses establish their digital presence."
+            </p>
+
+            <div class="info-list">
+              <div class="info-row">
+                <span class="info-key">Full Name</span>
+                <span class="info-val">Shahzaib</span>
+              </div>
+              <div class="info-row">
+                <span class="info-key">Age</span>
+                <span class="info-val">16 Years</span>
+              </div>
+              <div class="info-row">
+                <span class="info-key">Profession</span>
+                <span class="info-val">WordPress Website Designer &amp; Shopify Store Builder</span>
+              </div>
+              <div class="info-row">
+                <span class="info-key">Experience</span>
+                <span class="info-val">3+ Years</span>
+              </div>
+              <div class="info-row">
+                <span class="info-key">Location</span>
+                <span class="info-val">Pakistan</span>
+              </div>
+              <div class="info-row">
+                <span class="info-key">Email</span>
+                <a href="mailto:shahzaib.work2010@gmail.com" class="info-val info-link">shahzaib.work2010@gmail.com</a>
+              </div>
+              <div class="info-row">
+                <span class="info-key">WhatsApp</span>
+                <a href="https://wa.me/923708102436" target="_blank" rel="noopener noreferrer" class="info-val info-link">03708102436 ↗</a>
+              </div>
+              <div class="info-row">
+                <span class="info-key">Instagram</span>
+                <a href="https://www.instagram.com/weirdoo_shahzaib/" target="_blank" rel="noopener noreferrer" class="info-val info-link">@weirdoo_shahzaib ↗</a>
+              </div>
+              <div class="info-row">
+                <span class="info-key">LinkedIn</span>
+                <a href="https://www.linkedin.com/in/muhammad-shahzaib-13194a428/" target="_blank" rel="noopener noreferrer" class="info-val info-link">Muhammad Shahzaib ↗</a>
+              </div>
+            </div>
+
+            <div class="about-highlights">
+              <div class="highlight-group">
+                <span class="highlight-label">Focus Areas</span>
+                <p>No-code visual website design, conversion-ready Shopify storefronts, responsive layouts, and tailored WordPress theme builds.</p>
+              </div>
+              <div class="highlight-group">
+                <span class="highlight-label">Primary Stack</span>
+                <p>WordPress · Shopify · Elementor · WooCommerce · WordPress Themes · Shopify Themes</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         3. SERVICES
+         ======================================================================= -->
+    <section id="services" class="section-block section-services" data-chapter="2">
+      <div class="container">
+        <div class="section-header gs-reveal">
+          <span class="eyebrow">03 / SERVICES</span>
+          <h2 class="section-title reveal-text">Visual Craft for Modern<br>Brands &amp; Storefronts.</h2>
+        </div>
+
+        <div class="services-list stagger-group">
+          <article class="service-row stagger-item">
+            <span class="service-num">01</span>
+            <h3 class="service-name">WordPress Website Design</h3>
+            <p class="service-desc">Clean, modern business and portfolio websites crafted visually in WordPress with structured page hierarchy and brand-aligned typography.</p>
+            <span class="service-tag">WordPress &amp; Elementor</span>
+          </article>
+
+          <article class="service-row stagger-item">
+            <span class="service-num">02</span>
+            <h3 class="service-name">Shopify Store Building</h3>
+            <p class="service-desc">Complete Shopify e-commerce stores built on high-converting Shopify themes, organized product collections, and intuitive shopping journeys.</p>
+            <span class="service-tag">Shopify Themes</span>
+          </article>
+
+          <article class="service-row stagger-item">
+            <span class="service-num">03</span>
+            <h3 class="service-name">E-commerce Website Design</h3>
+            <p class="service-desc">Conversion-focused storefront layouts across WooCommerce and Shopify designed to spotlight products clearly and streamline checkout.</p>
+            <span class="service-tag">WooCommerce &amp; Shopify</span>
+          </article>
+
+          <article class="service-row stagger-item">
+            <span class="service-num">04</span>
+            <h3 class="service-name">Responsive Website Design</h3>
+            <p class="service-desc">Carefully balanced layouts tested across desktop, tablet, and smartphone screens so every section adapts cleanly without visual friction.</p>
+            <span class="service-tag">Multi-Device UX</span>
+          </article>
+
+          <article class="service-row stagger-item">
+            <span class="service-num">05</span>
+            <h3 class="service-name">Website Customization</h3>
+            <p class="service-desc">Visual redesigns, theme tailoring, Elementor section refinement, and layout upgrades that elevate existing WordPress or Shopify sites.</p>
+            <span class="service-tag">Theme Tailoring</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         4. SKILLS & TOOLS
+         ======================================================================= -->
+    <section id="skills" class="section-block section-skills" data-chapter="3">
+      <div class="container">
+        <div class="section-header gs-reveal">
+          <span class="eyebrow">04 / SKILLS &amp; TOOLS</span>
+          <h2 class="section-title reveal-text">No-Code Mastery &amp;<br>Platform Toolkit.</h2>
+        </div>
+
+        <div class="skills-split">
+          <div class="skills-panel gs-reveal">
+            <div class="panel-head">
+              <span class="mono-label">MY EXPERTISE</span>
+              <span class="panel-count">05 CORE DISCIPLINES</span>
+            </div>
+            <ul class="pill-matrix stagger-group">
+              <li class="skill-pill stagger-item">WordPress Website Design</li>
+              <li class="skill-pill stagger-item">Shopify Store Building</li>
+              <li class="skill-pill stagger-item">E-commerce Website Design</li>
+              <li class="skill-pill stagger-item">Responsive Website Design</li>
+              <li class="skill-pill stagger-item">Website Customization</li>
+            </ul>
+          </div>
+
+          <div class="skills-panel gs-reveal">
+            <div class="panel-head">
+              <span class="mono-label">TOOLS &amp; PLATFORMS</span>
+              <span class="panel-count">06 NO-CODE PLATFORMS</span>
+            </div>
+            <ul class="pill-matrix stagger-group">
+              <li class="skill-pill skill-pill--blue stagger-item">WordPress</li>
+              <li class="skill-pill skill-pill--blue stagger-item">Shopify</li>
+              <li class="skill-pill skill-pill--blue stagger-item">Elementor</li>
+              <li class="skill-pill skill-pill--blue stagger-item">WooCommerce</li>
+              <li class="skill-pill skill-pill--blue stagger-item">WordPress Themes</li>
+              <li class="skill-pill skill-pill--blue stagger-item">Shopify Themes</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         5. EXPERIENCE
+         ======================================================================= -->
+    <section id="experience" class="section-block section-experience" data-chapter="4">
+      <div class="container">
+        <div class="section-header gs-reveal">
+          <span class="eyebrow">05 / EXPERIENCE</span>
+          <h2 class="section-title reveal-text">Three Years Shaping<br>Responsive Websites.</h2>
+        </div>
+
+        <div class="experience-grid stagger-group">
+          <article class="exp-card stagger-item" data-tilt data-tilt-max="4">
+            <div class="exp-top">
+              <span class="exp-period">2023 — PRESENT</span>
+              <span class="exp-badge">3+ Years Total</span>
+            </div>
+            <h3 class="exp-role">WordPress Website Designer &amp; Shopify Store Builder</h3>
+            <p class="exp-desc">Designing responsive business websites in WordPress with Elementor and building complete e-commerce storefronts using Shopify Themes and WooCommerce from concept through final visual polish.</p>
+            <div class="exp-meta">Pakistan · Independent &amp; Client Storefronts</div>
+          </article>
+
+          <article class="exp-card stagger-item" data-tilt data-tilt-max="4">
+            <div class="exp-top">
+              <span class="exp-period">2022 — 2023</span>
+              <span class="exp-badge">Foundation</span>
+            </div>
+            <h3 class="exp-role">Theme Customization &amp; E-Commerce Layout Design</h3>
+            <p class="exp-desc">Focused on tailoring WordPress Themes and WooCommerce catalogs, structuring landing sections in Elementor, and refining mobile responsiveness across screen breakpoints.</p>
+            <div class="exp-meta">WordPress · Elementor · WooCommerce</div>
+          </article>
+
+          <article class="exp-card stagger-item" data-tilt data-tilt-max="4">
+            <div class="exp-top">
+              <span class="exp-period">PRESENTATION '26</span>
+              <span class="exp-badge">Showcase</span>
+            </div>
+            <h3 class="exp-role">Selected Web &amp; Storefront Portfolio</h3>
+            <p class="exp-desc">Curated showcase of live modern digital experiences presented for academic review and client discovery, highlighting editorial clarity, product presentation, and visual consistency.</p>
+            <div class="exp-meta">4 Featured Live Websites</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         6. SELECTED PROJECTS (4 Real Live Websites with Verified Screenshots)
+         ======================================================================= -->
+    <section id="projects" class="section-block section-projects" data-chapter="5">
+      <div class="container">
+        <div class="section-header gs-reveal">
+          <span class="eyebrow">06 / SELECTED PROJECTS</span>
+          <h2 class="section-title reveal-text">Live Websites &amp;<br>Digital Experiences.</h2>
+        </div>
+
+        <div class="projects-grid stagger-group">
+          <!-- PROJECT 01 — AdRamp -->
+          <article class="project-card stagger-item" data-tilt data-tilt-max="4">
+            <a href="https://jahanzaibahmad630-bit.github.io/website/adramp.html" target="_blank" rel="noopener noreferrer" class="project-media-link" aria-label="View AdRamp live website in new tab">
+              <div class="project-media">
+                <img src="assets/hero_adramp.png?v=2" alt="AdRamp — The AI Marketer that Acts on Your Data website preview" loading="lazy" />
+                <span class="project-index">01</span>
+              </div>
+            </a>
+            <div class="project-body">
+              <div class="project-meta-row">
+                <span class="project-category">AI Marketing Platform</span>
+                <span class="project-year">Live Preview</span>
+              </div>
+              <h3 class="project-title">AdRamp</h3>
+              <p class="project-desc">AI marketing platform connecting Google Ads, Meta, Shopify, and Klaviyo data into a clean, dark-mode SaaS experience.</p>
+              <a href="https://jahanzaibahmad630-bit.github.io/website/adramp.html" target="_blank" rel="noopener noreferrer" class="project-cta" data-magnetic>
+                <span>View Live Website ↗</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- PROJECT 02 — Loren -->
+          <article class="project-card stagger-item" data-tilt data-tilt-max="4">
+            <a href="https://jahanzaibahmad630-bit.github.io/website/loren.html" target="_blank" rel="noopener noreferrer" class="project-media-link" aria-label="View Loren live website in new tab">
+              <div class="project-media">
+                <img src="assets/hero_loren.png?v=2" alt="Loren — Haute Parfumerie Paris online boutique preview" loading="lazy" />
+                <span class="project-index">02</span>
+              </div>
+            </a>
+            <div class="project-body">
+              <div class="project-meta-row">
+                <span class="project-category">Haute Parfumerie E-Boutique</span>
+                <span class="project-year">Live Preview</span>
+              </div>
+              <h3 class="project-title">Loren</h3>
+              <p class="project-desc">Parisian luxury fragrance online boutique showcasing signature perfumes such as Iris Noir inside a moody editorial storefront.</p>
+              <a href="https://jahanzaibahmad630-bit.github.io/website/loren.html" target="_blank" rel="noopener noreferrer" class="project-cta" data-magnetic>
+                <span>View Live Website ↗</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- PROJECT 03 — Aureline -->
+          <article class="project-card stagger-item" data-tilt data-tilt-max="4">
+            <a href="https://jahanzaibahmad630-bit.github.io/website/aureline.html" target="_blank" rel="noopener noreferrer" class="project-media-link" aria-label="View Aureline live website in new tab">
+              <div class="project-media">
+                <img src="assets/hero_aureline.png?v=2" alt="Aureline — Méridienne Calibre AL-01 Swiss horology website preview" loading="lazy" />
+                <span class="project-index">03</span>
+              </div>
+            </a>
+            <div class="project-body">
+              <div class="project-meta-row">
+                <span class="project-category">Swiss Haute Horlogerie</span>
+                <span class="project-year">Live Preview</span>
+              </div>
+              <h3 class="project-title">Aureline</h3>
+              <p class="project-desc">Luxury timepiece showcase for the Méridienne Calibre AL-01 watch featuring warm ivory minimalism and technical dial specifications.</p>
+              <a href="https://jahanzaibahmad630-bit.github.io/website/aureline.html" target="_blank" rel="noopener noreferrer" class="project-cta" data-magnetic>
+                <span>View Live Website ↗</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- PROJECT 04 — Anatomy Suit -->
+          <article class="project-card stagger-item" data-tilt data-tilt-max="4">
+            <a href="https://jahanzaibahmad630-bit.github.io/website/anatomy-suit.html" target="_blank" rel="noopener noreferrer" class="project-media-link" aria-label="View Anatomy Suit live website in new tab">
+              <div class="project-media">
+                <img src="assets/hero_anatomy_suit.png?v=2" alt="Anatomy Suit — Vandenberg & Co. Bespoke Atelier website preview" loading="lazy" />
+                <span class="project-index">04</span>
+              </div>
+            </a>
+            <div class="project-body">
+              <div class="project-meta-row">
+                <span class="project-category">Savile Row Bespoke Atelier</span>
+                <span class="project-year">Live Preview</span>
+              </div>
+              <h3 class="project-title">Anatomy Suit</h3>
+              <p class="project-desc">Bespoke tailoring atelier website for Vandenberg &amp; Co. presenting seven movements of Savile Row craftsmanship.</p>
+              <a href="https://jahanzaibahmad630-bit.github.io/website/anatomy-suit.html" target="_blank" rel="noopener noreferrer" class="project-cta" data-magnetic>
+                <span>View Live Website ↗</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         7. CONTACT (Louvre Pic 5 Centered Editorial Halo Framing)
+         ======================================================================= -->
+    <section id="contact" class="section-block section-contact" data-chapter="6">
+      <div class="container contact-container">
+        <div class="contact-center gs-reveal">
+          <span class="eyebrow">07 / CONTACT</span>
+          <h2 class="contact-headline reveal-text">Let's Build Your<br>Digital Presence</h2>
+          <p class="contact-sub">
+            Available for WordPress websites, Elementor designs, WooCommerce builds, and custom Shopify storefronts. Reach out directly below.
+          </p>
+
+          <div class="contact-actions">
+            <a href="mailto:shahzaib.work2010@gmail.com" class="btn-primary" data-magnetic>
+              <span>Email Shahzaib</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+
+            <button type="button" class="btn-outline" id="copyEmailBtn" data-magnetic>
+              <span>Copy Email</span>
+            </button>
+
+            <a href="https://wa.me/923708102436" target="_blank" rel="noopener noreferrer" class="btn-outline" data-magnetic>
+              <span>WhatsApp 03708102436 ↗</span>
+            </a>
+
+            <a href="https://www.instagram.com/weirdoo_shahzaib/" target="_blank" rel="noopener noreferrer" class="btn-outline" data-magnetic>
+              <span>Instagram @weirdoo_shahzaib ↗</span>
+            </a>
+
+            <a href="https://www.linkedin.com/in/muhammad-shahzaib-13194a428/" target="_blank" rel="noopener noreferrer" class="btn-outline" data-magnetic>
+              <span>LinkedIn ↗</span>
+            </a>
+          </div>
+
+          <div class="contact-meta-strip">
+            <span>shahzaib.work2010@gmail.com</span>
+            <span class="sep">·</span>
+            <span>WhatsApp: 03708102436</span>
+            <span class="sep">·</span>
+            <span>@weirdoo_shahzaib</span>
+            <span class="sep">·</span>
+            <span>LinkedIn</span>
+            <span class="sep">·</span>
+            <span>Pakistan</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       8. FOOTER
+       ========================================================================= -->
+  <footer id="footer" class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="footer-brand">SHAHZAIB</span>
+        <span class="footer-role">WordPress Website Designer &amp; Shopify Store Builder · Pakistan</span>
+      </div>
+
+      <div class="footer-links">
+        <a href="#hero">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#projects">Projects</a>
+        <a href="mailto:shahzaib.work2010@gmail.com">Email</a>
+        <a href="https://wa.me/923708102436" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a href="https://www.instagram.com/weirdoo_shahzaib/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.linkedin.com/in/muhammad-shahzaib-13194a428/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+
+      <div class="footer-copy">© 2026 Shahzaib. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- Local Vendor Scripts (Works Offline & Online) -->
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script src="vendor/lenis.min.js"></script>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.min.js"
+      }
+    }
+  </script>
+
+  <script type="module" src="app.js?v=4"></script>
+</body>
+</html>
